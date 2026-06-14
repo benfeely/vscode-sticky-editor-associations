@@ -30,6 +30,10 @@ It listens for a plain text editor becoming active. If your `editorAssociations`
 
 With the association above, clicking a chat/file link to `screenshots/note.md` opens it directly in the rendered Markdown preview instead of source — while every other `.md` (plans, notes, code docs) still opens as editable text.
 
+## Limitations
+
+This extension can only **react** — it reopens the file *after* it has already opened in the plain text editor. VS Code hands each extension its own copy of the `vscode` API, so a companion extension cannot intercept another extension's `showTextDocument` call up front. In practice that means the source view paints for a moment before the swap. Reopening in place (e.g. `markdown.reopenAsPreview`) keeps that swap to a single tab and as quick as possible.
+
 ## Settings
 
 | Setting | Default | Description |
