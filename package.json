@@ -35,6 +35,9 @@
     "onStartupFinished"
   ],
   "main": "./extension.js",
+  "scripts": {
+    "test": "node test/glob.test.js"
+  },
   "contributes": {
     "configuration": {
       "title": "Sticky Editor Associations",

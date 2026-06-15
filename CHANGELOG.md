@@ -10,6 +10,9 @@ Initial public release.
   extension opens it via `window.showTextDocument` and bypasses VS Code's editor
   resolver.
 - Config-driven: honors your existing `editorAssociations`, scoped by your own globs.
-- In-place reopen for Markdown (`markdown.reopenAsPreview`); `vscode.openWith` +
-  close-the-source for any other associated editor.
+- In-place reopen for Markdown (`markdown.reopenAsPreview`, gated on the file
+  still being the active editor); `vscode.openWith` + close-the-source for any
+  other associated editor (only closes the source once the new editor opened).
+- Glob matching mirrors VS Code: `*`, `**` (segment-anchored), `?`, `{a,b}`,
+  `[…]`, case-insensitive. Standalone test in `test/glob.test.js`.
 - `stickyEditorAssociations.enabled` setting (default `true`).

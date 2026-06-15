@@ -3,5 +3,6 @@
 .gitignore
 .vscodeignore
 skill/**
+test/**
 *.vsix
 .DS_Store

@@ -22,8 +22,8 @@ This is a known, unresolved VS Code limitation — [microsoft/vscode#98473](http
 
 It listens for a plain text editor becoming active. If your `editorAssociations` says that file belongs in a different editor, it reopens it there — morphing the tab **in place** for Markdown (via `markdown.reopenAsPreview`), or via `vscode.openWith` for any other association.
 
-- **Config-driven** — honors *your* `editorAssociations` as-is. No hardcoded file types or folders; it's scoped by whatever globs you set.
-- **General** — works for any associated editor: Markdown preview, image viewers, the Hex editor, any custom editor.
+- **Config-driven** — honors *your* `editorAssociations` as-is. No hardcoded file types or folders; it's scoped by whatever globs you set (supports `*`, `**`, `?`, `{a,b}` and `[…]`, matched case-insensitively, like VS Code).
+- **General** — the Markdown preview is the most-exercised path; any other associated editor (image viewers, the Hex editor, custom editors) is reopened via the built-in `vscode.openWith`.
 - **Targeted** — only files matching a non-text association are touched; everything else opens normally and stays editable.
 
 ## Quick start
@@ -53,16 +53,18 @@ The repo ships a companion **`share-a-file`** Claude Code skill ([`skill/share-a
 
 This extension can only **react** — it reopens the file *after* it has already opened in the plain text editor. VS Code hands each extension its own copy of the `vscode` API, so a companion extension cannot intercept another extension's `showTextDocument` call up front. In practice the source view paints for a moment before the swap. Reopening in place keeps that swap to a single tab and as quick as possible.
 
-## Install from source (development)
+## Install from a local build
 
-No build step:
+No build step — package the VSIX and install it:
 
 ```bash
 git clone https://github.com/benfeely/vscode-sticky-editor-associations
-ln -s "$(pwd)/vscode-sticky-editor-associations" \
-  ~/.vscode/extensions/benfeely.sticky-editor-associations-0.1.0
-# then run: Developer: Reload Window
+cd vscode-sticky-editor-associations
+npx @vscode/vsce package
+code --install-extension sticky-editor-associations-0.1.0.vsix
 ```
+
+To hack on it, open the folder in VS Code and press `F5` for an Extension Development Host. The glob matcher has a standalone test: `node test/glob.test.js`.
 
 ## License
 

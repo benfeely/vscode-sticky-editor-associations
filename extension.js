@@ -1,5 +1,5 @@
-// Editor Association Enforcer
-// ---------------------------
+// Sticky Editor Associations
+// --------------------------
 // VS Code's `workbench.editorAssociations` decides which editor opens a file
 // (e.g. *.md in the rendered Markdown preview). But when an extension opens a
 // file via `window.showTextDocument` it BYPASSES the editor resolver and you
@@ -18,31 +18,7 @@
 // briefly before we swap it. Reopening in place keeps that swap to one tab.
 
 const vscode = require("vscode");
-
-/** Compile a VS Code editorAssociations glob into an anchored RegExp.
- *  Supports `*` (within a path segment), `**` (across segments) and `?`. */
-function globToRegExp(glob) {
-  let re = "^";
-  for (let i = 0; i < glob.length; i++) {
-    const c = glob[i];
-    if (c === "*") {
-      if (glob[i + 1] === "*") {
-        re += ".*";
-        i++;
-        if (glob[i + 1] === "/") i++; // consume the slash after **
-      } else {
-        re += "[^/]*";
-      }
-    } else if (c === "?") {
-      re += "[^/]";
-    } else if ("\\^$.|+()[]{}".indexOf(c) !== -1) {
-      re += "\\" + c;
-    } else {
-      re += c;
-    }
-  }
-  return new RegExp(re + "$");
-}
+const { globToRegExp } = require("./glob");
 
 /** Return the associated editor viewType for a uri per workbench.editorAssociations,
  *  or undefined if none applies (or the association is the plain text editor). */
@@ -82,17 +58,26 @@ const IN_PLACE_REOPEN = {
   "vscode.markdown.preview.editor": "markdown.reopenAsPreview",
 };
 
-/** Close any plain-text tab for the given uri (leaves custom/preview tabs). */
+/** Close the plain-text tab(s) for `uriString`, but ONLY once the associated
+ *  (non-text) editor has actually opened for it — so a failed/no-op reopen can
+ *  never strand the user with the source closed and nothing shown. */
 function closeTextTab(uriString) {
   try {
-    for (const group of vscode.window.tabGroups.all) {
-      for (const tab of group.tabs) {
-        if (
-          tab.input instanceof vscode.TabInputText &&
-          tab.input.uri.toString() === uriString
-        ) {
-          vscode.window.tabGroups.close(tab);
-        }
+    const tabs = vscode.window.tabGroups.all.flatMap((g) => g.tabs);
+    const associatedOpened = tabs.some(
+      (t) =>
+        !(t.input instanceof vscode.TabInputText) &&
+        t.input &&
+        typeof t.input.uri?.toString === "function" &&
+        t.input.uri.toString() === uriString,
+    );
+    if (!associatedOpened) return;
+    for (const t of tabs) {
+      if (
+        t.input instanceof vscode.TabInputText &&
+        t.input.uri.toString() === uriString
+      ) {
+        vscode.window.tabGroups.close(t);
       }
     }
   } catch (_) {
@@ -101,29 +86,40 @@ function closeTextTab(uriString) {
 }
 
 function activate(context) {
-  // React to a text editor becoming active. We act synchronously so the command
-  // targets exactly this (just-activated) editor; no debounce, so rapid repeat
-  // opens each convert reliably. No loop: the reopened editor is a custom editor,
-  // not a TextEditor, so this event won't re-fire for it.
+  // URIs whose reopen is currently in flight — a cheap re-entrancy guard so a
+  // reopen we triggered can't be re-processed (and a future text-like custom
+  // editor can't loop). Cleared the moment the reopen settles, so distinct user
+  // re-clicks of other files are never suppressed.
+  const inFlight = new Set();
+
   const handle = (editor) => {
     if (!editor || !isEnabled()) return;
     const uri = editor.document.uri;
     if (uri.scheme !== "file") return;
     if (editor.document.isDirty) return; // never disrupt unsaved edits
 
+    const key = uri.toString();
+    if (inFlight.has(key)) return;
+
     const viewType = associatedViewType(uri);
     if (!viewType) return; // no association, or it's the plain text editor
 
+    inFlight.add(key);
+    const done = () => inFlight.delete(key);
+
     const inPlaceCmd = IN_PLACE_REOPEN[viewType];
-    if (inPlaceCmd) {
-      // Morph the active source tab into the target editor — single tab.
-      vscode.commands.executeCommand(inPlaceCmd);
+    // The in-place morph (single tab, no flicker) targets the ACTIVE editor, not
+    // a uri — so only fire it while THIS just-activated editor is still active.
+    // If focus already moved, fall back to the uri-explicit openWith path, which
+    // can never act on the wrong file.
+    if (inPlaceCmd && vscode.window.activeTextEditor === editor) {
+      Promise.resolve(vscode.commands.executeCommand(inPlaceCmd)).then(done, done);
     } else {
-      // General path: open the associated editor, then close the source tab.
-      const key = uri.toString();
       Promise.resolve(
-        vscode.commands.executeCommand("vscode.openWith", uri, viewType, editor.viewColumn)
-      ).then(() => closeTextTab(key));
+        vscode.commands.executeCommand("vscode.openWith", uri, viewType, editor.viewColumn),
+      )
+        .then(() => closeTextTab(key))
+        .then(done, done);
     }
   };
 
