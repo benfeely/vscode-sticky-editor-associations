@@ -1,0 +1,7 @@
+# Files excluded from the packaged .vsix (kept in the GitHub repo only)
+.git/**
+.gitignore
+.vscodeignore
+skill/**
+*.vsix
+.DS_Store

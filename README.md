@@ -1,10 +1,12 @@
 # Sticky Editor Associations
 
-A tiny VS Code extension that makes `workbench.editorAssociations` stick — even when another extension opens a file the "wrong" way.
+> Make `workbench.editorAssociations` actually stick — even when another extension opens a file the wrong way.
 
-## The problem
+You told VS Code to open `*.md` in the Markdown preview (or `*.svg` in an image editor). It works from the Explorer… but then some extension opens a file link and you land in raw source instead. **Sticky Editor Associations** fixes that: it notices a file that opened in the plain text editor against your settings and reopens it in the editor your `editorAssociations` actually specify.
 
-`workbench.editorAssociations` lets you pick which editor opens a file. For example, open every Markdown file in the rendered preview:
+## Why you might need it
+
+`workbench.editorAssociations` lets you choose which editor opens a file:
 
 ```jsonc
 "workbench.editorAssociations": {
@@ -12,43 +14,56 @@ A tiny VS Code extension that makes `workbench.editorAssociations` stick — eve
 }
 ```
 
-This works when you open a file from the Explorer, Quick Open, or Source Control. **But it is silently ignored when an extension opens the file via `window.showTextDocument(uri)`** — that API bypasses VS Code's editor resolver and always gives you the plain text editor. Many extensions open file links that way (chat panels, "go to file" actions, log viewers), so your association doesn't apply and you land in source instead of your chosen editor.
+VS Code honors this from the Explorer, Quick Open, and Source Control. **But it's silently ignored when an extension opens a file via `window.showTextDocument(uri)`** — that API bypasses VS Code's editor resolver and always hands you the plain text editor. Chat panels, "go to file" actions, and log viewers all open files this way, so your association doesn't apply.
 
-This is a known, unresolved VS Code limitation:
-- [microsoft/vscode#98473 — `showTextDocument`: option for CustomTextEditorProvider](https://github.com/microsoft/vscode/issues/98473)
-- [microsoft/vscode#94408 — share "Reopen with" / editor associations](https://github.com/microsoft/vscode/issues/94408)
+This is a known, unresolved VS Code limitation — [microsoft/vscode#98473](https://github.com/microsoft/vscode/issues/98473), [microsoft/vscode#94408](https://github.com/microsoft/vscode/issues/94408).
 
-## What this does
+## What it does
 
-It listens for a plain text editor becoming active. If your `editorAssociations` says that file should use a different editor, it reopens the file in the associated editor via the built-in `vscode.openWith` command — same editor group, no fuss.
+It listens for a plain text editor becoming active. If your `editorAssociations` says that file belongs in a different editor, it reopens it there — morphing the tab **in place** for Markdown (via `markdown.reopenAsPreview`), or via `vscode.openWith` for any other association.
 
-- **Config-driven.** It honors *your* `workbench.editorAssociations` as-is. No hardcoded file types or folders — it's naturally scoped by whatever globs you set.
-- **General.** Works for any editor association: the Markdown preview, the Hex editor, image editors, any custom editor.
-- **Targeted.** Only files matching a non-text association are touched; everything else opens normally and stays editable.
+- **Config-driven** — honors *your* `editorAssociations` as-is. No hardcoded file types or folders; it's scoped by whatever globs you set.
+- **General** — works for any associated editor: Markdown preview, image viewers, the Hex editor, any custom editor.
+- **Targeted** — only files matching a non-text association are touched; everything else opens normally and stays editable.
 
-## Example
+## Quick start
 
-With the association above, clicking a chat/file link to `screenshots/note.md` opens it directly in the rendered Markdown preview instead of source — while every other `.md` (plans, notes, code docs) still opens as editable text.
+1. Install the extension.
+2. Add an association in your User or Workspace `settings.json`:
+   ```jsonc
+   "workbench.editorAssociations": {
+     "**/screenshots/*.md": "vscode.markdown.preview.editor"
+   }
+   ```
+3. Reload the window. Now even a chat/file link to `screenshots/note.md` opens directly in the rendered Markdown preview — while every other `.md` still opens as editable source.
 
-## Limitations
+## Using with Claude Code (the original motivation)
 
-This extension can only **react** — it reopens the file *after* it has already opened in the plain text editor. VS Code hands each extension its own copy of the `vscode` API, so a companion extension cannot intercept another extension's `showTextDocument` call up front. In practice that means the source view paints for a moment before the swap. Reopening in place (e.g. `markdown.reopenAsPreview`) keeps that swap to a single tab and as quick as possible.
+This was built so AI coding agents can actually *show you things*. In the Claude Code VS Code chat, an agent can't render an image inline — but it **can** hand you a clickable link to a local markdown note that embeds the image. With Sticky Editor Associations, that link opens straight into the rendered preview instead of raw source.
+
+The repo ships a companion **`share-a-file`** Claude Code skill ([`skill/share-a-file/SKILL.md`](skill/share-a-file/SKILL.md)) that teaches an agent the whole pattern: save content into a `screenshots/*.md` note, hand over one preview link, and — on request — commit it for a GitHub link that also works on mobile. Drop it into your `.claude/skills/` to give your agent the same ability.
 
 ## Settings
 
 | Setting | Default | Description |
 |---|---|---|
-| `stickyEditorAssociations.enabled` | `true` | Reopen files in their associated editor when opened in a mismatched one. |
+| `stickyEditorAssociations.enabled` | `true` | Reopen files in their associated editor when they open in a mismatched one. |
 
-## Install (development)
+## Limitations
 
-No build step. Symlink or copy this folder into your VS Code extensions directory and reload:
+This extension can only **react** — it reopens the file *after* it has already opened in the plain text editor. VS Code hands each extension its own copy of the `vscode` API, so a companion extension cannot intercept another extension's `showTextDocument` call up front. In practice the source view paints for a moment before the swap. Reopening in place keeps that swap to a single tab and as quick as possible.
+
+## Install from source (development)
+
+No build step:
 
 ```bash
-ln -s "$(pwd)" ~/.vscode/extensions/benfeely.sticky-editor-associations-0.0.1
-# then: Developer: Reload Window
+git clone https://github.com/benfeely/vscode-sticky-editor-associations
+ln -s "$(pwd)/vscode-sticky-editor-associations" \
+  ~/.vscode/extensions/benfeely.sticky-editor-associations-0.1.0
+# then run: Developer: Reload Window
 ```
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE).
