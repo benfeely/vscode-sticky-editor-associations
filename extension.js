@@ -111,7 +111,10 @@ function activate(context) {
     // The in-place morph (single tab, no flicker) targets the ACTIVE editor, not
     // a uri — so only fire it while THIS just-activated editor is still active.
     // If focus already moved, fall back to the uri-explicit openWith path, which
-    // can never act on the wrong file.
+    // can never act on the wrong file. (A sub-tick race remains between this
+    // check and the async command running; it's inherent to the no-uri command,
+    // bounded to one macrotask, and worst-case only re-targets another markdown
+    // editor — VS Code exposes no uri-targeted in-place reopen.)
     if (inPlaceCmd && vscode.window.activeTextEditor === editor) {
       Promise.resolve(vscode.commands.executeCommand(inPlaceCmd)).then(done, done);
     } else {

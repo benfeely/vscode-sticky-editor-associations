@@ -2,7 +2,7 @@
 
 All notable changes to **Sticky Editor Associations** are documented here.
 
-## [0.1.0] — 2026-06-14
+## [0.1.0] — 2026-06-15
 
 Initial public release.
 

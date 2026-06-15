@@ -51,7 +51,7 @@ The repo ships a companion **`share-a-file`** Claude Code skill ([`skill/share-a
 
 ## Limitations
 
-This extension can only **react** — it reopens the file *after* it has already opened in the plain text editor. VS Code hands each extension its own copy of the `vscode` API, so a companion extension cannot intercept another extension's `showTextDocument` call up front. In practice the source view paints for a moment before the swap. Reopening in place keeps that swap to a single tab and as quick as possible.
+This extension can only **react** — it reopens the file *after* it has already opened in the plain text editor. VS Code hands each extension its own copy of the `vscode` API, so a companion extension cannot intercept another extension's `showTextDocument` call up front. In practice the source view paints for a moment before the swap. For Markdown the swap is in place (single tab); other editors are reopened via `vscode.openWith` and the source tab is closed once the new one opens.
 
 ## Install from a local build
 

@@ -15,11 +15,15 @@ const cases = [
   ["*.{svg,png}", "icon.png", true],
   ["*.{svg,png}", "icon.svg", true],
   ["*.{svg,png}", "icon.gif", false],
+  ["{a,{b,c}}.md", "b.md", true], // nested braces
+  ["{a,{b,c}}.md", "d.md", false],
   ["[0-9]*.md", "3x.md", true],
   ["[0-9]*.md", "x3.md", false],
   ["a?c.md", "abc.md", true],
   ["a?c.md", "a/c.md", false], // `?` is not `/`
   ["**/*.svg", "/deep/nested/path/a.svg", true],
+  ["a,b.md", "a,b.md", true], // a comma OUTSIDE braces is literal
+  ["a,b.md", "aXb.md", false],
 ];
 
 let failures = 0;
@@ -31,4 +35,11 @@ for (const [glob, subject, expect] of cases) {
   }
 }
 assert.strictEqual(failures, 0, `${failures} glob case(s) failed`);
-console.log(`glob: all ${cases.length} cases passed`);
+
+// Malformed patterns must throw — the contract that lets the caller treat a bad
+// pattern as "no match" (it wraps globToRegExp(...).test(...) in try/catch).
+for (const bad of ["{", "{a,b", "[", "[abc", "a[b"]) {
+  assert.throws(() => globToRegExp(bad), `expected ${JSON.stringify(bad)} to throw`);
+}
+
+console.log(`glob: all ${cases.length} match cases + malformed-pattern contract passed`);
