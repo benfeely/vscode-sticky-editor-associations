@@ -1,13 +1,13 @@
 {
-  "name": "editor-association-enforcer",
-  "displayName": "Editor Association Enforcer",
-  "description": "Honor workbench.editorAssociations even when a file is opened by an extension that bypasses VS Code's editor resolver (e.g. via window.showTextDocument). Automatically reopens the file in its associated editor.",
+  "name": "sticky-editor-associations",
+  "displayName": "Sticky Editor Associations",
+  "description": "Make workbench.editorAssociations stick — reopen a file in its associated editor even when an extension bypasses VS Code's editor resolver (e.g. via window.showTextDocument).",
   "version": "0.0.1",
   "publisher": "benfeely",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/benfeely/vscode-editor-association-enforcer"
+    "url": "https://github.com/benfeely/vscode-sticky-editor-associations"
   },
   "engines": {
     "vscode": "^1.70.0"
@@ -28,9 +28,9 @@
   "main": "./extension.js",
   "contributes": {
     "configuration": {
-      "title": "Editor Association Enforcer",
+      "title": "Sticky Editor Associations",
       "properties": {
-        "editorAssociationEnforcer.enabled": {
+        "stickyEditorAssociations.enabled": {
           "type": "boolean",
           "default": true,
           "description": "When a file opens in the plain text editor but workbench.editorAssociations says it should use another editor, reopen it with the associated editor."

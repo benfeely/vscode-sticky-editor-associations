@@ -1,4 +1,4 @@
-# Editor Association Enforcer
+# Sticky Editor Associations
 
 A tiny VS Code extension that makes `workbench.editorAssociations` stick — even when another extension opens a file the "wrong" way.
 
@@ -38,14 +38,14 @@ This extension can only **react** — it reopens the file *after* it has already
 
 | Setting | Default | Description |
 |---|---|---|
-| `editorAssociationEnforcer.enabled` | `true` | Reopen files in their associated editor when opened in a mismatched one. |
+| `stickyEditorAssociations.enabled` | `true` | Reopen files in their associated editor when opened in a mismatched one. |
 
 ## Install (development)
 
 No build step. Symlink or copy this folder into your VS Code extensions directory and reload:
 
 ```bash
-ln -s "$(pwd)" ~/.vscode/extensions/benfeely.editor-association-enforcer-0.0.1
+ln -s "$(pwd)" ~/.vscode/extensions/benfeely.sticky-editor-associations-0.0.1
 # then: Developer: Reload Window
 ```
 

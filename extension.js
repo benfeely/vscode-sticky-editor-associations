@@ -70,7 +70,7 @@ function associatedViewType(uri) {
 function isEnabled() {
   return (
     vscode.workspace
-      .getConfiguration("editorAssociationEnforcer")
+      .getConfiguration("stickyEditorAssociations")
       .get("enabled") !== false
   );
 }
