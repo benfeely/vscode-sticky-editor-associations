@@ -2,7 +2,7 @@
   "name": "sticky-editor-associations",
   "displayName": "Sticky Editor Associations",
   "description": "Make workbench.editorAssociations stick — reopen a file in its associated editor even when an extension bypasses VS Code's editor resolver (e.g. via window.showTextDocument).",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "benfeely",
   "license": "MIT",
   "icon": "icon.png",
@@ -46,6 +46,14 @@
           "type": "boolean",
           "default": true,
           "description": "When a file opens in the plain text editor but workbench.editorAssociations says it should use another editor, reopen it with the associated editor."
+        },
+        "stickyEditorAssociations.openExternally": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "Globs for files that should NOT open inside VS Code at all, but be handed to the operating system's default application (e.g. open `.pptx` in PowerPoint, `.xlsx` in Excel). For Office and other binary formats VS Code can't render. Same glob syntax as `#workbench.editorAssociations#`. Example: `[\"**/*.docx\", \"**/*.xlsx\", \"**/*.pptx\"]`."
         }
       }
     }

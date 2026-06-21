@@ -26,6 +26,20 @@ It listens for a plain text editor becoming active. If your `editorAssociations`
 - **General** — the Markdown preview is the most-exercised path; any other associated editor (image viewers, the Hex editor, custom editors) is reopened via the built-in `vscode.openWith`.
 - **Targeted** — only files matching a non-text association are touched; everything else opens normally and stays editable.
 
+## Opening files outside VS Code (Office, binaries)
+
+Some files have no useful VS Code editor at all — Word, Excel, PowerPoint, and other binaries just show a placeholder. When an agent or a file link hands you one, you usually want it in its **native app**, not stuck in a dead tab. Set `stickyEditorAssociations.openExternally` to a list of globs, and any matching file is handed to the OS default application and its VS Code tab is closed:
+
+```jsonc
+"stickyEditorAssociations.openExternally": [
+  "**/*.docx",
+  "**/*.xlsx",
+  "**/*.pptx"
+]
+```
+
+This watches the tab model directly (not just text editors), so it also catches files that land in the binary placeholder. Same reactive caveat as the preview swap: the placeholder shows for a moment before the file is handed off and the tab closes.
+
 ## Quick start
 
 1. Install the extension.
@@ -48,6 +62,7 @@ The repo ships a companion **`share-a-file`** Claude Code skill ([`skill/share-a
 | Setting | Default | Description |
 |---|---|---|
 | `stickyEditorAssociations.enabled` | `true` | Reopen files in their associated editor when they open in a mismatched one. |
+| `stickyEditorAssociations.openExternally` | `[]` | Globs for files to hand to the OS default app instead of opening in VS Code (e.g. `**/*.pptx`). |
 
 ## Limitations
 

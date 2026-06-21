@@ -2,6 +2,19 @@
 
 All notable changes to **Sticky Editor Associations** are documented here.
 
+## [0.2.0] — 2026-06-20
+
+- New `stickyEditorAssociations.openExternally` setting: globs for files that
+  should not open inside VS Code at all, but be handed to the OS default
+  application (e.g. open `.pptx` in PowerPoint, `.xlsx` in Excel). Targets the
+  binary/Office formats VS Code can't render and that an agent file-link
+  otherwise dead-ends on.
+- Watches the tab model (`window.tabGroups.onDidChangeTabs`) in addition to the
+  active-text-editor signal, so it also catches files that open in the binary
+  placeholder or a custom editor (which never become a text editor). Closes the
+  tab once the file is handed off.
+- Reconciles already-open matching tabs at activation.
+
 ## [0.1.0] — 2026-06-15
 
 Initial public release.
