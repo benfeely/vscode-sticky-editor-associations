@@ -1,0 +1,9 @@
+{
+  "profile": "bench",
+  "agentHarness": "copilot",
+  "kitVersionApplied": 9,
+  "capabilities": {
+    "beads": false
+  },
+  "charterChannel": "hooks"
+}

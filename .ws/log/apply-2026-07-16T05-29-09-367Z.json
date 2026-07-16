@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-07-16T05:29:09.367Z",
+  "kitVersion": 9,
+  "actions": [
+    {
+      "path": ".claude/skills/do-it-right/SKILL.md",
+      "action": "overlay-capable-copy"
+    },
+    {
+      "path": ".claude/skills/background-work/SKILL.md",
+      "action": "overlay-capable-copy"
+    },
+    {
+      "path": ".claude/skills/audit-compromises/SKILL.md",
+      "action": "overlay-capable-copy"
+    },
+    {
+      "path": ".claude/skills/wrap/SKILL.md",
+      "action": "overlay-capable-copy"
+    },
+    {
+      "path": "scripts/hooks/copilot-context.sh",
+      "action": "verbatim-copy"
+    },
+    {
+      "path": "docs/workshop/glossary.md",
+      "action": "overlay-capable-copy"
+    },
+    {
+      "path": ".claude/skills/domain-stewardship/SKILL.md",
+      "action": "overlay-capable-copy"
+    },
+    {
+      "path": "docs/workshop/README.md",
+      "action": "overlay-capable-copy"
+    },
+    {
+      "path": "docs/workshop/operations.md",
+      "action": "overlay-capable-copy"
+    }
+  ],
+  "pending": []
+}

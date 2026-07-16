@@ -1,0 +1,67 @@
+{
+  "artifacts": {
+    ".claude/skills/do-it-right/SKILL.md": {
+      "baseSha256": "b044d92bc89efb0203b4f6ace36658b6fc5ed3aeeb1205e8edbf03d62354cc4e",
+      "liveSha256": "b044d92bc89efb0203b4f6ace36658b6fc5ed3aeeb1205e8edbf03d62354cc4e",
+      "kitVersion": 9,
+      "class": "overlay-capable"
+    },
+    ".claude/skills/background-work/SKILL.md": {
+      "baseSha256": "39e93bac31e7510fe1414bccaa8a2a303d977487be4de6db8559f8c565129da8",
+      "liveSha256": "39e93bac31e7510fe1414bccaa8a2a303d977487be4de6db8559f8c565129da8",
+      "kitVersion": 9,
+      "class": "overlay-capable"
+    },
+    ".claude/skills/audit-compromises/SKILL.md": {
+      "baseSha256": "de14b44c95a555c508dc63332a625465abfe16f61079580801a1bfacfaa3dc80",
+      "liveSha256": "de14b44c95a555c508dc63332a625465abfe16f61079580801a1bfacfaa3dc80",
+      "kitVersion": 9,
+      "class": "overlay-capable"
+    },
+    ".claude/skills/wrap/SKILL.md": {
+      "baseSha256": "7f85e43e5c181d407f90cd1d69bdce049fbf9a3d4b0685d64ea15535294ad595",
+      "liveSha256": "7f85e43e5c181d407f90cd1d69bdce049fbf9a3d4b0685d64ea15535294ad595",
+      "kitVersion": 9,
+      "class": "overlay-capable"
+    },
+    "scripts/hooks/copilot-context.sh": {
+      "baseSha256": "184f31afb9213b2b25ff6110be003dc00a14eb6c61fcc1d773fdce518d8cc6e3",
+      "liveSha256": "184f31afb9213b2b25ff6110be003dc00a14eb6c61fcc1d773fdce518d8cc6e3",
+      "kitVersion": 9,
+      "class": "verbatim"
+    },
+    "docs/workshop/glossary.md": {
+      "baseSha256": "9ecf27f59547a66d5ce828802714254090315400cd1a7e9dc91eb0120700421d",
+      "liveSha256": "9ecf27f59547a66d5ce828802714254090315400cd1a7e9dc91eb0120700421d",
+      "kitVersion": 9,
+      "class": "overlay-capable"
+    },
+    ".claude/skills/domain-stewardship/SKILL.md": {
+      "baseSha256": "4f21ca18fda6bd432f130005503e6e6b3800188addd6b4c3b90ab923dcdf50b7",
+      "liveSha256": "4f21ca18fda6bd432f130005503e6e6b3800188addd6b4c3b90ab923dcdf50b7",
+      "kitVersion": 9,
+      "class": "overlay-capable"
+    },
+    "docs/workshop/README.md": {
+      "baseSha256": "3d4151145fa230aabd69f71c70f396eb749af418b30c72044f6bcb0555542d8b",
+      "liveSha256": "3d4151145fa230aabd69f71c70f396eb749af418b30c72044f6bcb0555542d8b",
+      "kitVersion": 9,
+      "class": "overlay-capable"
+    },
+    "docs/workshop/operations.md": {
+      "baseSha256": "81797ed2dc3863a49fc5c306424a411d9a87e61cfe740ff582c3f5cb4fb3be8b",
+      "liveSha256": "81797ed2dc3863a49fc5c306424a411d9a87e61cfe740ff582c3f5cb4fb3be8b",
+      "kitVersion": 9,
+      "class": "overlay-capable"
+    }
+  },
+  "migrations": [
+    "001-docs-workshop"
+  ],
+  "provenance": {
+    "appliedAt": "2026-07-16T05:29:09.366Z",
+    "kitVersion": 9,
+    "cliVersion": "0.9.0",
+    "channel": "package:git+https://github.com/benfeely/workshop.git"
+  }
+}
